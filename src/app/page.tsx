@@ -140,10 +140,10 @@ export default function Home() {
             monthly) divide the annual result evenly.
           </p>
           <p className="mt-4 sfx-text-muted">
-            Source data and verification status are documented in{" "}
-            <code className="rounded bg-[var(--color-card)] px-1 py-0.5 border border-[var(--color-border)]">
-              docs/DATA-VALIDATION-REPORT.md
-            </code>
+            Source data and verification status are documented in our{" "}
+            <Link href="/methodology" className="sfx-link underline">
+              methodology page
+            </Link>
             . Figures are estimates for a single employee claiming only the basic personal
             amount and standard credits — not tax advice.
           </p>

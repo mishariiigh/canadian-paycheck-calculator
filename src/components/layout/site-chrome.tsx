@@ -200,14 +200,16 @@ export function Footer() {
               About
             </h3>
             <ul className="space-y-2.5 text-sm text-[var(--color-text-muted)]">
-              <li>
-                2026 tax year estimates based on CRA and provincial published rates.
-              </li>
-              <li>Not tax advice — verify with a qualified professional.</li>
-              <li>
-                Informational use only. Actual payroll deductions may vary.
-              </li>
+              <li><Link href="/about" className="sfx-link">About Us</Link></li>
+              <li><Link href="/methodology" className="sfx-link">Methodology &amp; Sources</Link></li>
+              <li><Link href="/contact" className="sfx-link">Contact</Link></li>
+              <li><Link href="/privacy-policy" className="sfx-link">Privacy Policy</Link></li>
+              <li><Link href="/terms" className="sfx-link">Terms of Use</Link></li>
             </ul>
+            <p className="mt-4 text-xs text-[var(--color-text-muted)] leading-relaxed">
+              2026 tax year estimates based on CRA and provincial published rates.
+              Not tax advice — verify with a qualified professional.
+            </p>
           </div>
         </div>
       </div>
@@ -217,7 +219,9 @@ export function Footer() {
             © {new Date().getFullYear()} Canada Take-Home Pay Calculators.
           </p>
           <p className="text-xs text-[var(--color-text-muted)]">
-            Informational use only — not tax advice.
+            <Link href="/terms" className="sfx-link">Terms of Use</Link> ·{" "}
+            <Link href="/privacy-policy" className="sfx-link">Privacy Policy</Link> ·{" "}
+            <Link href="/methodology" className="sfx-link">Methodology</Link>
           </p>
         </div>
       </div>

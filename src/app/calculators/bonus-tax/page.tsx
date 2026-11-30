@@ -1,5 +1,6 @@
 import { buildMetadata } from "@/lib/seo";
 import { BonusTaxCalculator } from "@/components/calculators/bonus-tax-calculator";
+import { VerificationBadge } from "@/components/ui/verification-badge";
 
 export const metadata = buildMetadata({
   title: "Bonus Tax Calculator (Canada, 2026)",
@@ -19,6 +20,7 @@ export default function BonusTaxPage() {
         </p>
       </div>
       <BonusTaxCalculator />
+      <VerificationBadge lastVerified="November 2026" />
     </div>
   );
 }

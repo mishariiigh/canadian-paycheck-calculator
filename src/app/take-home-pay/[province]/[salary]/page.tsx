@@ -5,6 +5,7 @@ import { calculateFull } from "@/engine/payroll";
 import { TakeHomeSummary, PerPeriodTable } from "@/components/calculators/result-cards";
 import { TakeHomeBarChart } from "@/components/charts/take-home-chart";
 import { buildMetadata, takeHomePayUrl } from "@/lib/seo";
+import { VerificationBadge } from "@/components/ui/verification-badge";
 import { formatCurrency } from "@/lib/formatting";
 import type { ProvinceCode } from "@/engine/types";
 
@@ -92,7 +93,8 @@ export default async function TakeHomePaySalaryPage({ params }: Props) {
         </div>
       </section>
 
-      <p className="text-xs text-[var(--color-text-muted)] leading-relaxed">
+      <VerificationBadge taxYear={getTaxYear()} lastVerified="November 2026" className="mt-6" />
+      <p className="text-xs text-[var(--color-text-muted)] leading-relaxed mt-2">
         These are estimates based on {getTaxYear()} CRA and provincial parameters and a simplified
         credit model (basic personal amount, Canada employment amount, CPP/EI credits). Other
         deductions or credits will change your actual results. Not tax advice.

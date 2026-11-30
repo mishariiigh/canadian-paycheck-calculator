@@ -1,5 +1,6 @@
 import { buildMetadata } from "@/lib/seo";
 import { HourlyToSalaryCalculator } from "@/components/calculators/hourly-to-salary-calculator";
+import { VerificationBadge } from "@/components/ui/verification-badge";
 
 export const metadata = buildMetadata({
   title: "Hourly to Salary Calculator (Canada, 2026)",
@@ -19,6 +20,7 @@ export default function HourlyToSalaryPage() {
         </p>
       </div>
       <HourlyToSalaryCalculator />
+      <VerificationBadge lastVerified="November 2026" />
     </div>
   );
 }

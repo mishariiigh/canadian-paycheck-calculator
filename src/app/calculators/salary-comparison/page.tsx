@@ -1,5 +1,6 @@
 import { buildMetadata } from "@/lib/seo";
 import { SalaryComparisonCalculator } from "@/components/calculators/salary-comparison-calculator";
+import { VerificationBadge } from "@/components/ui/verification-badge";
 
 export const metadata = buildMetadata({
   title: "Salary Comparison by Province (Canada, 2026)",
@@ -19,6 +20,7 @@ export default function SalaryComparisonPage() {
         </p>
       </div>
       <SalaryComparisonCalculator />
+      <VerificationBadge lastVerified="November 2026" />
     </div>
   );
 }

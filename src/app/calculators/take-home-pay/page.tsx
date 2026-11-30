@@ -1,5 +1,6 @@
 import { buildMetadata } from "@/lib/seo";
 import { TakeHomePayCalculator } from "@/components/calculators/take-home-pay-calculator";
+import { VerificationBadge } from "@/components/ui/verification-badge";
 
 export const metadata = buildMetadata({
   title: "Take-Home Pay Calculator 2026 — All Provinces",
@@ -25,6 +26,7 @@ export default function TakeHomePayCalculatorPage() {
         </p>
       </div>
       <TakeHomePayCalculator />
+      <VerificationBadge lastVerified="November 2026" />
     </div>
   );
 }

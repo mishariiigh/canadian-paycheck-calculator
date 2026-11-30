@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import { ALL_PROVINCES, getFederalData, getProvincialData, getTaxYear } from "@/engine/tax-data";
 import { calculateAnnualTax } from "@/engine/annual-tax";
 import { buildMetadata, takeHomePayUrl } from "@/lib/seo";
+import { VerificationBadge } from "@/components/ui/verification-badge";
+import Link from "next/link";
 import { formatCurrency, formatPercent } from "@/lib/formatting";
 
 interface Props {
@@ -46,9 +47,10 @@ export default async function ProvincePage({ params }: Props) {
         <h1 className="sfx-h2">{name} Tax Rates &amp; Take-Home Pay ({getTaxYear()})</h1>
         <p className="mt-2 text-sm text-[var(--color-text-muted)] leading-relaxed">
           {getTaxYear()} {name} provincial/territorial tax brackets, basic personal amount and
-          take-home pay examples. Rates verified against CRA-confirmed sources — see the
-          data validation report for details.
+          take-home pay examples. Rates verified against CRA-confirmed sources — see the{" "}
+          <Link href="/methodology" className="sfx-link">methodology page</Link> for details.
         </p>
+        <VerificationBadge taxYear={getTaxYear()} lastVerified="November 2026" className="mt-2" />
       </header>
 
       <section className="grid gap-6 md:grid-cols-2">

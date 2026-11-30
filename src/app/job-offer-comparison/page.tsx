@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
 import { JobOfferComparison } from "@/components/job-offer-comparison/job-offer-comparison";
+import { VerificationBadge } from "@/components/ui/verification-badge";
 
 export const metadata: Metadata = {
   ...buildMetadata({
@@ -65,6 +66,8 @@ export default function JobOfferComparisonPage() {
           .
         </p>
       </section>
+
+      <VerificationBadge lastVerified="November 2026" />
     </div>
   );
 }
