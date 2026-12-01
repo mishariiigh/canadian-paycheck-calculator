@@ -31,7 +31,7 @@ export function computeSalaryInsights(
     averageDeductionRate: baseResult.totals.averageTaxRate,
     marginalRate: baseResult.totals.marginalRate,
     monthlyNet: Math.round((baseResult.totals.netAnnualIncome / 12) * 100) / 100,
-    biweeklyNet: Math.round((baseResult.totals.netAnnualIncome / 26) / 100) * 100 / 100,
+    biweeklyNet: Math.round((baseResult.totals.netAnnualIncome / 26) * 100) / 100,
     plusTenKNetDifference:
       plusTenK.totals.netAnnualIncome - baseResult.totals.netAnnualIncome,
     plusTenKAverageRate: plusTenK.totals.averageTaxRate,
@@ -55,15 +55,14 @@ export function getProvinceNotes(code: ProvinceCode): ProvinceNote[] {
 
   notes.push({
     label: `${prov.provinceName} brackets`,
-    text: `${prov.provinceName} has ${prov.taxBrackets.length} provincial bracket${
-      prov.taxBrackets.length === 1 ? "" : "s"
-    } from ${formatRate(prov.taxBrackets[0].rate)} to ${formatRate(
-      prov.taxBrackets[prov.taxBrackets.length - 1].rate
-    )}, with a basic personal amount of ${fmt(prov.basicPersonalAmount.amount)} credited at ${formatRate(
-      prov.basicPersonalAmount.creditRate
-    )}. The federal government taxes at ${formatRate(
-      fed.taxBrackets[0].rate
-    )} up to ${fmt(fed.taxBrackets[0].upTo ?? 0)}.`,
+    text: `${prov.provinceName} has ${prov.taxBrackets.length} provincial bracket${prov.taxBrackets.length === 1 ? "" : "s"
+      } from ${formatRate(prov.taxBrackets[0].rate)} to ${formatRate(
+        prov.taxBrackets[prov.taxBrackets.length - 1].rate
+      )}, with a basic personal amount of ${fmt(prov.basicPersonalAmount.amount)} credited at ${formatRate(
+        prov.basicPersonalAmount.creditRate
+      )}. The federal government taxes at ${formatRate(
+        fed.taxBrackets[0].rate
+      )} up to ${fmt(fed.taxBrackets[0].upTo ?? 0)}.`,
   });
 
   if (prov.federalAbatement) {

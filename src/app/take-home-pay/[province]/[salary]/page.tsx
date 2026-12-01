@@ -8,7 +8,7 @@ import { buildMetadata, takeHomePayUrl } from "@/lib/seo";
 import { VerificationBadge } from "@/components/ui/verification-badge";
 import { SalaryAdjuster } from "@/components/calculators/salary-adjuster";
 import { computeSalaryInsights, getProvinceNotes, getProvinceSourceLinks } from "@/lib/salary-insights";
-import { formatCurrency } from "@/lib/formatting";
+import { formatCurrency, formatPercent } from "@/lib/formatting";
 import type { ProvinceCode } from "@/engine/types";
 
 interface Props {
@@ -85,7 +85,7 @@ export default async function TakeHomePaySalaryPage({ params }: Props) {
           <InsightCard label="Annual gross salary" value={formatCurrency(parsed)} />
           <InsightCard label="Annual take-home pay" value={formatCurrency(insights.netAnnualIncome)} accent />
           <InsightCard label="Total annual deductions" value={formatCurrency(insights.totalDeductions)} />
-          <InsightCard label="Average deduction rate" value={`${insights.averageDeductionRate.toFixed(1)}%`} />
+          <InsightCard label="Average deduction rate" value={formatPercent(insights.averageDeductionRate, 1)} />
           <InsightCard label="Monthly take-home (÷12)" value={formatCurrency(insights.monthlyNet)} />
           <InsightCard label="Bi-weekly take-home (÷26)" value={formatCurrency(insights.biweeklyNet)} />
         </div>
@@ -101,8 +101,8 @@ export default async function TakeHomePaySalaryPage({ params }: Props) {
               {formatCurrency(insights.plusTenKNetDifference)}
             </span>{" "}
             more take-home pay per year — because the raise is taxed at your marginal rate
-            ({insights.marginalRate.toFixed(2)}%), not your average rate
-            ({insights.averageDeductionRate.toFixed(1)}%). Calculated with the full engine,
+            ({formatPercent(insights.marginalRate, 2)}), not your average rate
+            ({formatPercent(insights.averageDeductionRate, 1)}). Calculated with the full engine,
             not a flat percentage.
           </p>
         </div>

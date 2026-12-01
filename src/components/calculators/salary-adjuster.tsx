@@ -102,7 +102,7 @@ export function SalaryAdjuster({ province, taxYear, initialSalary }: SalaryAdjus
             Net per bi-week
           </p>
           <p className="text-xl font-semibold text-[var(--color-text-primary)] money">
-            {valid ? formatCurrency(Math.round(result.totals.netAnnualIncome / 26)) : "—"}
+            {valid ? formatCurrency(Math.round((result.totals.netAnnualIncome / 26) * 100) / 100) : "—"}
           </p>
         </div>
         <div className="bg-[var(--color-background)] p-4 rounded-[var(--radius-md)] border border-[var(--color-border)]">
