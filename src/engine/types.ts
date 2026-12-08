@@ -125,8 +125,8 @@ export interface TaxCalculationInput {
   grossAnnualIncome: number;
   province: ProvinceCode;
   taxYear: number;
-  /** Additional annual pre-tax deductions (e.g. pension adjustment, union dues treated as deductions). */
-  otherDeductions?: number;
+  /** Annual RRSP contribution amount eligible for deduction from taxable income. */
+  rrspDeduction?: number;
   /** Number ofCPP/EI contribution months; defaults to 12. */
   monthsWorked?: number;
   /** Whether the individual has a cohabiting spouse/common-law partner (qualified relation per s.21.1(1)(c)). */

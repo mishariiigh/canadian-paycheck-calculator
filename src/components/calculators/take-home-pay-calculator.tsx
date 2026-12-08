@@ -21,7 +21,7 @@ export function TakeHomePayCalculator({
   const [deductions, setDeductions] = useState(0);
 
   const result = useMemo(
-    () => calculateFull({ grossAnnualIncome: income, province, taxYear: 2026, otherDeductions: deductions }),
+    () => calculateFull({ grossAnnualIncome: income, province, taxYear: 2026, rrspDeduction: deductions }),
     [income, province, deductions]
   );
 
@@ -95,10 +95,9 @@ export function TakeHomePayCalculator({
               </div>
 
               <div className="space-y-1">
-                <label className="sfx-label">Other annual deductions (e.g. RRSP)</label>
+                <label className="sfx-label">Annual deductible RRSP contribution</label>
                 <div className="relative">
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]">
-                    $
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]">                    $
                   </span>
                   <input
                     type="number"
@@ -113,7 +112,7 @@ export function TakeHomePayCalculator({
                   />
                 </div>
                 <p className="mt-1 text-xs text-[var(--color-text-muted)]">
-                  Additional pre-tax amounts deducted from your gross income.
+                  Enter RRSP contributions you are eligible to deduct for the tax year. This reduces estimated income tax, but does not reduce CPP/QPP or EI/QPIP contributions. Verify your RRSP deduction limit.
                 </p>
               </div>
             </div>

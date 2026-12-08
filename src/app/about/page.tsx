@@ -77,9 +77,9 @@ export default function AboutPage() {
         payroll provider, bank, or financial institution. We are not accountants, tax
         professionals, or a payroll bureau. Results are estimates for a single employee
         claiming standard credits; they do not model individual circumstances such as
-        RRSP contributions beyond the input field, union dues, benefits taxation, or
-        actual CRA payroll withholding formulas. Nothing on this site is tax, legal, or
-        financial advice — please read our{" "}
+        RRSP deduction eligibility beyond the amount entered, union dues, benefits
+        taxation, or actual CRA payroll withholding formulas. Nothing on this site is tax,
+        legal, or financial advice — please read our{" "}
         <Link href="/terms" className="sfx-link">
           Terms of Use
         </Link>{" "}

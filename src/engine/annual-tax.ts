@@ -12,28 +12,28 @@ import type { ProvinceCode, TaxCalculationInput, TaxCalculationResult } from "./
  *
  * Model: annual T1-style tax calculation with common credits only
  * (basic personal amount + Canada employment amount + CPP/EI credit).
- * Personal circumstances (RRSP, childcare, tuition, etc.) are out of scope
- * except via `otherDeductions`.
+ * RRSP deductions are supported as a simplified taxable-income adjustment.
+ * Other personal circumstances (childcare, tuition, etc.) are out of scope.
  */
 export function calculateAnnualTax(input: TaxCalculationInput): TaxCalculationResult {
   const provData = getProvincialData(input.province);
 
   const gross = Math.max(0, input.grossAnnualIncome);
-  const otherDeductions = Math.max(0, input.otherDeductions ?? 0);
-  const taxableIncome = Math.max(0, gross - otherDeductions);
+  const rrspDeduction = Math.max(0, input.rrspDeduction ?? 0);
+  const taxableIncome = Math.max(0, gross - rrspDeduction);
 
-  // Net income for enhanced BPA phase-out. Approximated as taxable income +
-  // payroll contributions (which are not deductions but do not reduce net income).
+  // Simplified net-income proxy for the enhanced BPA phase-out.
+  // This uses taxable income and does not fully reproduce CRA line 23600.
   const netIncomeForBpa = taxableIncome;
 
   const pension = calculatePension({
     province: input.province,
-    annualPensionableEarnings: taxableIncome,
+    annualPensionableEarnings: gross,
     monthsWorked: input.monthsWorked,
   });
   const ei = calculateEi({
     province: input.province,
-    annualInsurableEarnings: taxableIncome,
+    annualInsurableEarnings: gross,
     monthsWorked: input.monthsWorked,
   });
 

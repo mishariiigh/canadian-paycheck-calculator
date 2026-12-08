@@ -163,9 +163,10 @@ export default function MethodologyPage() {
       <ul className="sfx-text-muted leading-relaxed max-w-3xl list-disc pl-6 space-y-2">
         <li>
           Assumes a single employee claiming only the basic personal amount and standard
-          credits (TD1/TD1-PROV basic claim codes). Other credits, RRSP contributions
-          beyond the optional deduction field, union dues, childcare expenses, tuition, and
-          medical credits are not modelled.
+          credits (TD1/TD1-PROV basic claim codes). The optional RRSP deduction is a
+          simplified estimate: we do not verify contribution room or eligibility. Union
+          dues, childcare expenses, tuition, medical credits, and other personal tax
+          credits are not modelled.
         </li>
         <li>
           Annual figures are an estimated year-end tax liability, not actual CRA T4127
