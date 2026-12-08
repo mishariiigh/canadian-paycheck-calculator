@@ -18,11 +18,11 @@ export function TakeHomePayCalculator({
   const [income, setIncome] = useState(80000);
   const [province, setProvince] = useState<ProvinceCode>(defaultProvince);
   const [frequency, setFrequency] = useState<PayFrequency>(defaultFrequency);
-  const [deductions, setDeductions] = useState(0);
+  const [rrspDeduction, setRrspDeduction] = useState(0);
 
   const result = useMemo(
-    () => calculateFull({ grossAnnualIncome: income, province, taxYear: 2026, rrspDeduction: deductions }),
-    [income, province, deductions]
+    () => calculateFull({ grossAnnualIncome: income, province, taxYear: 2026, rrspDeduction }),
+    [income, province, rrspDeduction]
   );
 
   const selected = result.perPeriod.find((p) => p.frequency === frequency)!;
@@ -97,15 +97,16 @@ export function TakeHomePayCalculator({
               <div className="space-y-1">
                 <label className="sfx-label">Annual deductible RRSP contribution</label>
                 <div className="relative">
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]">                    $
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]">
+                    $
                   </span>
                   <input
                     type="number"
                     min={0}
                     step={1000}
-                    value={deductions}
+                    value={rrspDeduction}
                     onChange={(e) =>
-                      setDeductions(Math.max(0, Number(e.target.value) || 0))
+                      setRrspDeduction(Math.max(0, Number(e.target.value) || 0))
                     }
                     className="sfx-input sfx-input--currency"
                     placeholder="0"

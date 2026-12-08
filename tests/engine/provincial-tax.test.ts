@@ -37,7 +37,7 @@ describe("Ontario 2026", () => {
   });
 
   it("income <= BPA pays no provincial tax", () => {
-    const r = calculateProvincialTax({ province: "ON", taxableIncome: 12000, cppBaseAndFirstAdditional: 0, eiPremiums: 0 });
+    const r = calculateProvincialTax({ province: "ON", taxableIncome: 12000, cppBaseContributions: 0, eiPremiums: 0 });
     expect(r.netTax).toBe(0);
     expect(r.healthPremium).toBe(0);
   });

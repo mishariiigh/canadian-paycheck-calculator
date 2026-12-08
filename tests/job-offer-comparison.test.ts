@@ -34,9 +34,10 @@ describe("offer calculation reuses the engine", () => {
 
   it("does not define a second tax engine: deductions equal engine totals", () => {
     const r = calculateOffer(OFFER());
-    expect(r.totals.totalDeductions).toBe(r.base.totals.totalTaxAndDeductions);
-    expect(r.totals.netAnnualIncome).toBe(
-      r.totals.grossEmploymentIncome - r.totals.totalDeductions
+    expect(r.totals.totalDeductions).toBeCloseTo(r.base.totals.totalTaxAndDeductions, 2);
+    expect(r.totals.netAnnualIncome).toBeCloseTo(
+      r.totals.grossEmploymentIncome - r.totals.totalDeductions,
+      2
     );
   });
 
@@ -44,9 +45,11 @@ describe("offer calculation reuses the engine", () => {
     const r = calculateOffer(OFFER());
     expect(r.totals.netMonthly).toBe(r.perPeriod.find((p) => p.frequency === "monthly")!.net);
     expect(r.totals.netBiweekly).toBe(r.perPeriod.find((p) => p.frequency === "biweekly")!.net);
-    // 12 monthly + 26 biweekly amounts each sum back to annual net (±rounding)
-    expect(r.totals.netMonthly * 12).toBeCloseTo(r.totals.netAnnualIncome, 1);
-    expect(r.totals.netBiweekly * 26).toBeCloseTo(r.totals.netAnnualIncome, 1);
+    // 12 monthly + 26 biweekly amounts each sum back to annual net. Maximum
+    // rounding drift is periods × half a cent: 12 × 0.005 = $0.06 monthly and
+    // 26 × 0.005 = $0.13 biweekly (observed: $0.02 / $0.04 at $80,000).
+    expect(Math.abs(r.totals.netMonthly * 12 - r.totals.netAnnualIncome)).toBeLessThanOrEqual(0.06);
+    expect(Math.abs(r.totals.netBiweekly * 26 - r.totals.netAnnualIncome)).toBeLessThanOrEqual(0.13);
   });
 });
 

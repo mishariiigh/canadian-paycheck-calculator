@@ -2,7 +2,7 @@
   "taxYear": 2026,
   "jurisdiction": "payroll",
   "effectiveDate": "2026-01-01",
-  "lastVerified": "2026-11-24",
+  "lastVerified": "2026-12-08",
   "sources": [
     {
       "name": "CRA — CPP contribution rates, maximums and exemptions",
@@ -19,10 +19,19 @@
     {
       "name": "ESDC — 2026 EI premium rate news release",
       "url": "https://www.canada.ca/en/employment-social-development/news/2025/09/canada-employment-insurance-commission-sets-the-2026-employment-insurance-premium-rate.html"
+    },
+    {
+      "name": "Revenu Québec — QPP contributions: what you need to know",
+      "url": "https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/calculating-source-deductions-and-contributions/qpp-contributions/qpp-contributions-what-you-need-to-know/"
+    },
+    {
+      "name": "Retraite Québec — Québec Pension Plan figures (2026 rates and maximums)",
+      "url": "https://www.retraitequebec.gouv.qc.ca/en/programs/quebec-pension-plan/quebec-pension-plan-figures"
     }
   ],
   "cpp": {
     "rate": 0.0595,
+    "firstAdditionalRate": 0.01,
     "basicExemption": 3500,
     "ympe": 74600,
     "maximumEmployeeContribution": 4230.45
@@ -46,7 +55,7 @@
     "firstAdditionalRateEmployee": 0.01,
     "basicExemption": 3500,
     "mpe": 74600,
-    "maximumEmployeeBasePlusFirstAdditional": 4479,
+    "maximumEmployeeBasePlusFirstAdditional": 4479.30,
     "yampe": 85000,
     "secondAdditionalRateEmployee": 0.04,
     "maximumEmployeeSecondAdditional": 416.0,

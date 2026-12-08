@@ -19,7 +19,7 @@ describe("NL Low-Income Tax Reduction — Income Tax Act, 2000 s.21.1; Reg 18/26
       const r = calculateProvincialTax({
         province: "NL" as const,
         taxableIncome: 15000,
-        cppBaseAndFirstAdditional: 0,
+        cppBaseContributions: 0,
         eiPremiums: 0,
       });
       // Tax before LITR: 1305.00 - 1139.178 = 165.822
@@ -32,7 +32,7 @@ describe("NL Low-Income Tax Reduction — Income Tax Act, 2000 s.21.1; Reg 18/26
       const r = calculateProvincialTax({
         province: "NL" as const,
         taxableIncome: 24191,
-        cppBaseAndFirstAdditional: 0,
+        cppBaseContributions: 0,
         eiPremiums: 0,
       });
       // Tax before LITR: 2104.617 - 1139.178 = 965.439
@@ -45,7 +45,7 @@ describe("NL Low-Income Tax Reduction — Income Tax Act, 2000 s.21.1; Reg 18/26
       const r = calculateProvincialTax({
         province: "NL" as const,
         taxableIncome: 25000,
-        cppBaseAndFirstAdditional: 0,
+        cppBaseContributions: 0,
         eiPremiums: 0,
       });
       // Formula: 842 - 0.16 * (25000 - 24191) = 842 - 129.44 = 712.56
@@ -56,7 +56,7 @@ describe("NL Low-Income Tax Reduction — Income Tax Act, 2000 s.21.1; Reg 18/26
       const r = calculateProvincialTax({
         province: "NL" as const,
         taxableIncome: 28000,
-        cppBaseAndFirstAdditional: 0,
+        cppBaseContributions: 0,
         eiPremiums: 0,
       });
       // Formula: 842 - 0.16 * (28000 - 24191) = 842 - 609.44 = 232.56
@@ -67,7 +67,7 @@ describe("NL Low-Income Tax Reduction — Income Tax Act, 2000 s.21.1; Reg 18/26
       const r = calculateProvincialTax({
         province: "NL" as const,
         taxableIncome: 29453,
-        cppBaseAndFirstAdditional: 0,
+        cppBaseContributions: 0,
         eiPremiums: 0,
       });
       // Formula: 842 - 0.16 * (29453 - 24191) = 842 - 841.92 = 0.08
@@ -78,7 +78,7 @@ describe("NL Low-Income Tax Reduction — Income Tax Act, 2000 s.21.1; Reg 18/26
       const r = calculateProvincialTax({
         province: "NL" as const,
         taxableIncome: 29454,
-        cppBaseAndFirstAdditional: 0,
+        cppBaseContributions: 0,
         eiPremiums: 0,
       });
       // Formula: 842 - 0.16 * (29454 - 24191) = 842 - 842.08 = negative → 0
@@ -89,7 +89,7 @@ describe("NL Low-Income Tax Reduction — Income Tax Act, 2000 s.21.1; Reg 18/26
       const r = calculateProvincialTax({
         province: "NL" as const,
         taxableIncome: 30000,
-        cppBaseAndFirstAdditional: 0,
+        cppBaseContributions: 0,
         eiPremiums: 0,
       });
       expect(r.lowIncomeReduction).toBeCloseTo(0, 2);
@@ -101,7 +101,7 @@ describe("NL Low-Income Tax Reduction — Income Tax Act, 2000 s.21.1; Reg 18/26
       const r = calculateProvincialTax({
         province: "NL" as const,
         taxableIncome: 30000,
-        cppBaseAndFirstAdditional: 0,
+        cppBaseContributions: 0,
         eiPremiums: 0,
         hasQualifiedRelation: true,
       });
@@ -113,7 +113,7 @@ describe("NL Low-Income Tax Reduction — Income Tax Act, 2000 s.21.1; Reg 18/26
       const r = calculateProvincialTax({
         province: "NL" as const,
         taxableIncome: 40905,
-        cppBaseAndFirstAdditional: 0,
+        cppBaseContributions: 0,
         eiPremiums: 0,
         hasQualifiedRelation: true,
       });
@@ -125,7 +125,7 @@ describe("NL Low-Income Tax Reduction — Income Tax Act, 2000 s.21.1; Reg 18/26
       const r = calculateProvincialTax({
         province: "NL" as const,
         taxableIncome: 45000,
-        cppBaseAndFirstAdditional: 0,
+        cppBaseContributions: 0,
         eiPremiums: 0,
         hasQualifiedRelation: true,
       });
@@ -137,7 +137,7 @@ describe("NL Low-Income Tax Reduction — Income Tax Act, 2000 s.21.1; Reg 18/26
       const r = calculateProvincialTax({
         province: "NL" as const,
         taxableIncome: 49687,
-        cppBaseAndFirstAdditional: 0,
+        cppBaseContributions: 0,
         eiPremiums: 0,
         hasQualifiedRelation: true,
       });
@@ -149,7 +149,7 @@ describe("NL Low-Income Tax Reduction — Income Tax Act, 2000 s.21.1; Reg 18/26
       const r = calculateProvincialTax({
         province: "NL" as const,
         taxableIncome: 49686,
-        cppBaseAndFirstAdditional: 0,
+        cppBaseContributions: 0,
         eiPremiums: 0,
         hasQualifiedRelation: true,
       });
@@ -163,7 +163,7 @@ describe("NL Low-Income Tax Reduction — Income Tax Act, 2000 s.21.1; Reg 18/26
       const r = calculateProvincialTax({
         province: "NL" as const,
         taxableIncome: 30000,
-        cppBaseAndFirstAdditional: 0,
+        cppBaseContributions: 0,
         eiPremiums: 0,
         claimsEligibleDependant: true,
       });
@@ -175,7 +175,7 @@ describe("NL Low-Income Tax Reduction — Income Tax Act, 2000 s.21.1; Reg 18/26
       const r = calculateProvincialTax({
         province: "NL" as const,
         taxableIncome: 40905,
-        cppBaseAndFirstAdditional: 0,
+        cppBaseContributions: 0,
         eiPremiums: 0,
         claimsEligibleDependant: true,
       });
@@ -187,7 +187,7 @@ describe("NL Low-Income Tax Reduction — Income Tax Act, 2000 s.21.1; Reg 18/26
       const r = calculateProvincialTax({
         province: "NL" as const,
         taxableIncome: 30000,
-        cppBaseAndFirstAdditional: 0,
+        cppBaseContributions: 0,
         eiPremiums: 0,
         claimsEligibleDependant: true,
       });
@@ -200,7 +200,7 @@ describe("NL Low-Income Tax Reduction — Income Tax Act, 2000 s.21.1; Reg 18/26
       const r = calculateProvincialTax({
         province: "NL" as const,
         taxableIncome: 49687,
-        cppBaseAndFirstAdditional: 0,
+        cppBaseContributions: 0,
         eiPremiums: 0,
         claimsEligibleDependant: true,
       });
@@ -213,7 +213,7 @@ describe("NL Low-Income Tax Reduction — Income Tax Act, 2000 s.21.1; Reg 18/26
       const r = calculateProvincialTax({
         province: "NL" as const,
         taxableIncome: 30000,
-        cppBaseAndFirstAdditional: 0,
+        cppBaseContributions: 0,
         eiPremiums: 0,
         hasQualifiedRelation: true,
         claimsEligibleDependant: true,
@@ -226,7 +226,7 @@ describe("NL Low-Income Tax Reduction — Income Tax Act, 2000 s.21.1; Reg 18/26
       const r = calculateProvincialTax({
         province: "NL" as const,
         taxableIncome: 40905,
-        cppBaseAndFirstAdditional: 0,
+        cppBaseContributions: 0,
         eiPremiums: 0,
         hasQualifiedRelation: true,
         claimsEligibleDependant: true,
@@ -240,7 +240,7 @@ describe("NL Low-Income Tax Reduction — Income Tax Act, 2000 s.21.1; Reg 18/26
       const r1 = calculateProvincialTax({
         province: "NL" as const,
         taxableIncome: 25000,
-        cppBaseAndFirstAdditional: 0,
+        cppBaseContributions: 0,
         eiPremiums: 0,
         adjustedIncome: 20000,
       });
@@ -250,7 +250,7 @@ describe("NL Low-Income Tax Reduction — Income Tax Act, 2000 s.21.1; Reg 18/26
       const r2 = calculateProvincialTax({
         province: "NL" as const,
         taxableIncome: 25000,
-        cppBaseAndFirstAdditional: 0,
+        cppBaseContributions: 0,
         eiPremiums: 0,
         adjustedIncome: 25000,
       });
@@ -264,7 +264,7 @@ describe("NL Low-Income Tax Reduction — Income Tax Act, 2000 s.21.1; Reg 18/26
       const r = calculateProvincialTax({
         province: "NL" as const,
         taxableIncome: 30000,
-        cppBaseAndFirstAdditional: 0,
+        cppBaseContributions: 0,
         eiPremiums: 0,
         claimsEligibleDependant: true,
       });
@@ -280,9 +280,15 @@ describe("NL Low-Income Tax Reduction — Income Tax Act, 2000 s.21.1; Reg 18/26
         province: "NL",
         taxYear: 2026,
       });
-      expect(r.provincial.lowIncomeReduction).toBeCloseTo(712.56, 2);
+      // Taxable income = gross − enhanced CPP deduction (line 22215):
+      // 25,000 − 215 = 24,785. No qualified relation, so adjusted income
+      // defaults to taxable income (24,785) and the individual threshold
+      // ($24,191) applies.
+      // LITR = 842 − 0.16 × (24,785 − 24,191) = 746.96, below the tax
+      // otherwise payable, so no cap applies.
+      expect(r.provincial.lowIncomeReduction).toBeCloseTo(746.96, 2);
       expect(r.provincial.lowIncomeReduction).toBeLessThanOrEqual(
-        Math.max(0, r.provincial.grossTax - r.provincial.bpaCredit - r.provincial.cppEiCredit) + 0.01
+        Math.max(0, r.provincial.grossTax - r.provincial.bpaCredit) + 0.01
       );
     });
 
@@ -294,7 +300,7 @@ describe("NL Low-Income Tax Reduction — Income Tax Act, 2000 s.21.1; Reg 18/26
       });
       const taxBeforeLITR = Math.max(
         0,
-        r.provincial.grossTax - r.provincial.bpaCredit - r.provincial.cppEiCredit
+        r.provincial.grossTax - r.provincial.bpaCredit
       );
       expect(r.provincial.lowIncomeReduction).toBeLessThanOrEqual(taxBeforeLITR + 0.01);
       expect(r.provincial.netTax).toBeCloseTo(0, 2);
@@ -316,8 +322,12 @@ describe("NL Low-Income Tax Reduction — Income Tax Act, 2000 s.21.1; Reg 18/26
         taxYear: 2026,
         claimsEligibleDependant: true,
       });
-      // Family threshold $40,905: LITR = 1405 - 0.16 * (45000 - 40905) = 749.80
-      expect(r.provincial.lowIncomeReduction).toBeCloseTo(749.80, 2);
+      // Taxable income = gross − enhanced CPP deduction (line 22215):
+      // 45,000 − 415 = 44,585. An eligible-dependant claim triggers the family
+      // threshold and amount B, so the dependant's (zero) income is not added
+      // to adjusted income: adjusted income = taxable income = 44,585.
+      // LITR = (842 + 563) − 0.16 × (44,585 − 40,905) = 816.20
+      expect(r.provincial.lowIncomeReduction).toBeCloseTo(816.20, 2);
     });
 
     it("Qualified relation triggers family threshold — income $45,000", () => {
@@ -327,7 +337,9 @@ describe("NL Low-Income Tax Reduction — Income Tax Act, 2000 s.21.1; Reg 18/26
         taxYear: 2026,
         hasQualifiedRelation: true,
       });
-      expect(r.provincial.lowIncomeReduction).toBeCloseTo(749.80, 2);
+      // Same arithmetic as the eligible-dependant case: taxable income
+      // 44,585, family threshold, LITR = 1405 − 0.16 × 3,680 = 816.20.
+      expect(r.provincial.lowIncomeReduction).toBeCloseTo(816.20, 2);
     });
   });
 });

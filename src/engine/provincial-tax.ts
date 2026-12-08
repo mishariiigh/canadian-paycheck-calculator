@@ -32,9 +32,20 @@ export function calculateOntarioHealthPremium(taxableIncome: number): number {
 
 export function calculateProvincialTax(options: {
   province: ProvinceCode;
+/** Taxable income for the province. For Quebec, the caller has already
+ * deducted enhanced QPP contributions under line 248. */
   taxableIncome: number;
-  cppBaseAndFirstAdditional: number;
+  /** CPP/QPP base contributions only. Enhanced contributions (first and
+   * second additional) are deducted from income and must NOT be passed here.
+   * Creditable in all provinces EXCEPT Quebec: Quebec employees claim no
+   * provincial credit for QPP/EI/QPIP premiums — these amounts are folded
+   * into the Quebec basic personal amount (line 350) instead. */
+  cppBaseContributions: number;
   eiPremiums: number;
+  /** Employee QPIP premiums (Quebec only). Not deductible at Quebec line 248
+   * for employment income and not provincially creditable — kept as a
+   * parameter so callers can see the treatment is deliberate. */
+  qpipPremiums?: number;
   hasQualifiedRelation?: boolean;
   claimsEligibleDependant?: boolean;
   adjustedIncome?: number;
@@ -53,7 +64,20 @@ export function calculateProvincialTax(options: {
   const { grossTax, breakdown } = calculateProgressiveTax(options.taxableIncome, data.taxBrackets);
 
   const bpaCredit = data.basicPersonalAmount.amount * data.basicPersonalAmount.creditRate;
-  const cppEiCredit = (options.cppBaseAndFirstAdditional + options.eiPremiums) * data.basicPersonalAmount.creditRate;
+  // Quebec: no provincial credit for QPP/EI/QPIP contributions (their value is
+  // built into the Quebec basic personal amount). Every other province allows
+  // provincial credit rate. Every other province allows
+  // the CPP/QPP base contribution and EI premiums as non-refundable
+  // credits at the provincial credit rate. Enhanced CPP/QPP contributions
+  // are not included in this credit.
+  const cppEiCredit =
+    options.province === "QC"
+      ? 0
+      : (options.cppBaseContributions + options.eiPremiums) * data.basicPersonalAmount.creditRate;
+  // QPIP premiums are neither deducted nor credited provincially in Quebec
+  // (federal line 31205 handles them); they are accepted only to document the
+  // deliberate exclusion.
+  void options.qpipPremiums;
 
   let netTax = Math.max(0, roundToCents(grossTax) - bpaCredit - cppEiCredit);
 

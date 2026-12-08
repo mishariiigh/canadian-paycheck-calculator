@@ -65,10 +65,18 @@ export function federalBasicPersonalAmount(netIncome: number): number {
  * Follows the annual return logic (T1), not per-period CRA payroll rounding.
  */
 export function calculateFederalTax(options: {
+  /** Taxable income: gross less RRSP deductions and enhanced CPP/QPP
+   * contributions (federal line 22215 deduction). */
   taxableIncome: number;
   netIncomeForBpa: number;
-  cppBaseAndFirstAdditional: number;
+  /** Base CPP/QPP contributions only — these receive the applicable federal
+   * non-refundable credit (federal line 31200). Enhanced contributions do NOT qualify. */
+  cppBaseContributions: number;
+  /** Employee EI premiums — non-refundable credit (federal line 31200). */
   eiPremiums: number;
+  /** Employee QPIP premiums (Quebec only) — non-refundable credit (federal
+   * line 31205). Outside Quebec this is 0. */
+  qpipPremiums?: number;
   quebecAbatementRate: number; // 0.165 for QC, else 0
 }): {
   grossTax: number;
@@ -86,8 +94,13 @@ export function calculateFederalTax(options: {
   const bpaAmount = federalBasicPersonalAmount(options.netIncomeForBpa);
   const bpaCredit = bpaAmount * fed.basicPersonalAmount.creditRate;
   const employmentCredit = fed.otherCredits.employmentAmount * fed.basicPersonalAmount.creditRate;
-  // CPP base + first additional and EI are creditable; CPP2/QPP2 is not.
-  const cppEiCredit = (options.cppBaseAndFirstAdditional + options.eiPremiums) * fed.basicPersonalAmount.creditRate;
+  // Creditable contributions: CPP/QPP base contributions (T4 box 16/17), EI
+  // premiums (box 18) and QPIP premiums (box 55, line 31205). The enhanced
+  // contributions (first and second additional) are NOT credited — they are
+  // deducted from income before this function is called.
+  const cppEiCredit =
+    (options.cppBaseContributions + options.eiPremiums + (options.qpipPremiums ?? 0)) *
+    fed.basicPersonalAmount.creditRate;
 
   const netTax = Math.max(0, roundToCents(grossTax) - bpaCredit - employmentCredit - cppEiCredit);
 

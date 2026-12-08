@@ -62,7 +62,7 @@ describe("federal tax with credits", () => {
     const r = calculateFederalTax({
       taxableIncome: 10000,
       netIncomeForBpa: 10000,
-      cppBaseAndFirstAdditional: 0,
+      cppBaseContributions: 0,
       eiPremiums: 0,
       quebecAbatementRate: 0,
     });
@@ -73,7 +73,7 @@ describe("federal tax with credits", () => {
     const r = calculateFederalTax({
       taxableIncome: 100000,
       netIncomeForBpa: 100000,
-      cppBaseAndFirstAdditional: 0,
+      cppBaseContributions: 0,
       eiPremiums: 0,
       quebecAbatementRate: 0,
     });

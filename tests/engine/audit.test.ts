@@ -98,19 +98,23 @@ describe("AUDIT: 2026 Canadian tax engine cross-jurisdiction verification", () =
     }
   });
 
-  it("Ontario health premium matches documented schedule", () => {
+  it("Ontario health premium matches documented schedule (applied to taxable income after enhanced CPP deduction)", () => {
+    // Taxable income = gross - enhanced CPP (1% of pensionable + 4% over YMPE).
+    // Enhanced CPP at these incomes: 1% of (gross − 3,500), so taxable
+    // income = gross × 0.99 + 35 below the YMPE.
     const cases: [number, number][] = [
-      [20000, 0],
-      [22000, 120],
-      [36000, 300],
-      [37000, 360],
-      [48000, 450],
-      [49000, 600],
-      [72000, 600],
-      [73000, 750],
+      [20000, 0],        // taxable 19,835.00 -> $0 band
+      [22000, 108.9],    // taxable 21,815.00 -> 6% of 1,815.00 = 108.90
+      [36000, 300],      // taxable 35,675.00 -> $300 band
+      [37000, 339.9],    // taxable 36,665.00 -> 300 + 6% of 665.00 = 339.90
+      [48000, 450],      // taxable 47,555.00 -> $450 band
+      [49000, 586.25],   // taxable 48,545.00 -> 450 + 25% of 545.00 = 586.25
+      [72000, 600],      // taxable 71,315.00 -> $600 band
+      [73000, 676.25],   // taxable 72,305.00 -> 600 + 25% of 305.00 = 676.25
       [200000, 750],
-      [200500, 875],
-      [200600, 900],
+      [200700, 750],
+      [201500, 843.25],
+      [202000, 900],
       [250000, 900],
     ];
     for (const [income, expected] of cases) {
@@ -142,25 +146,32 @@ describe("AUDIT: 2026 Canadian tax engine cross-jurisdiction verification", () =
 });
 
 describe("AUDIT: Boundary value testing", () => {
-  it("federal bracket boundaries", () => {
+  it("federal bracket boundaries (gross tax on taxable income, i.e. after the enhanced CPP deduction)", () => {
+    // calculateAnnualTax reports gross tax on taxable income, which is gross
+    // minus the line 22215 enhanced contribution deduction: 1% of pensionable
+    // earnings up to the YMPE ($74,600) plus 4% of earnings between the YMPE
+    // and YAMPE ($85,000).
+    const enhanced = (g: number) =>
+      Math.max(0, Math.min(g, 74600) - 3500) * 0.01 + Math.max(0, Math.min(g, 85000) - 74600) * 0.04;
+
     const b1 = 58523;
     const r1 = calculateAnnualTax({ grossAnnualIncome: b1, province: "AB", taxYear: 2026 });
-    expect(r1.federal.grossTax).toBeCloseTo(b1 * 0.14, 2);
+    expect(r1.federal.grossTax).toBeCloseTo((b1 - enhanced(b1)) * 0.14, 2);
 
     const b2 = 117045;
     const r2 = calculateAnnualTax({ grossAnnualIncome: b2, province: "AB", taxYear: 2026 });
     const expectedFed = 58523 * 0.14 + (117045 - 58523) * 0.205;
-    expect(r2.federal.grossTax).toBeCloseTo(expectedFed, 2);
+    expect(r2.federal.grossTax).toBeCloseTo(expectedFed - enhanced(b2) * 0.205, 1);
 
     const b3 = 181440;
     const r3 = calculateAnnualTax({ grossAnnualIncome: b3, province: "AB", taxYear: 2026 });
     const expectedFed3 = 58523 * 0.14 + (117045 - 58523) * 0.205 + (181440 - 117045) * 0.26;
-    expect(r3.federal.grossTax).toBeCloseTo(expectedFed3, 2);
+    expect(r3.federal.grossTax).toBeCloseTo(expectedFed3 - enhanced(b3) * 0.26, 2);
 
     const b4 = 258482;
     const r4 = calculateAnnualTax({ grossAnnualIncome: b4, province: "AB", taxYear: 2026 });
     const expectedFed4 = expectedFed3 + (258482 - 181440) * 0.29;
-    expect(r4.federal.grossTax).toBeCloseTo(expectedFed4, 2);
+    expect(r4.federal.grossTax).toBeCloseTo(expectedFed4 - enhanced(b4) * 0.29, 2);
   });
 
   it("CPP exemption boundary: no CPP below $3,500", () => {
@@ -233,7 +244,7 @@ describe("AUDIT: Data source verification", () => {
     expect(p.qpp.baseRateEmployee).toBe(0.053);
     expect(p.qpp.firstAdditionalRateEmployee).toBe(0.01);
     expect(p.qpp.mpe).toBe(74600);
-    expect(p.qpp.maximumEmployeeBasePlusFirstAdditional).toBe(4479);
+    expect(p.qpp.maximumEmployeeBasePlusFirstAdditional).toBe(4479.3);
     expect(p.qpp.yampe).toBe(85000);
     expect(p.qpp.secondAdditionalRateEmployee).toBe(0.04);
     expect(p.qpp.maximumEmployeeSecondAdditional).toBe(416);

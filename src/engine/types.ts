@@ -78,7 +78,7 @@ export interface PayrollData {
   effectiveDate: string;
   lastVerified: string;
   sources: Source[];
-  cpp: { rate: number; basicExemption: number; ympe: number; maximumEmployeeContribution: number };
+  cpp: { rate: number; firstAdditionalRate: number; basicExemption: number; ympe: number; maximumEmployeeContribution: number };
   cpp2: { rate: number; yampe: number; maximumEmployeeContribution: number };
   ei: {
     rateOutsideQuebec: number;
@@ -127,8 +127,14 @@ export interface TaxCalculationInput {
   taxYear: number;
   /** Annual RRSP contribution amount eligible for deduction from taxable income. */
   rrspDeduction?: number;
-  /** Number ofCPP/EI contribution months; defaults to 12. */
-  monthsWorked?: number;
+  /** Number of months with pensionable service for legally qualifying
+   * partial-year CPP/QPP situations only. Eligibility is province-specific:
+   * CPP (CRA): turning 18 or 70, receiving a CPP disability pension, death,
+   * or an eligible working-beneficiary election to stop contributing.
+   * QPP (Revenu Québec): turning 18, receiving a QPP disability pension,
+   * or death. Do not set this for ordinary employment start/end.
+   * EI/QPIP maximums are never prorated by this input. Defaults to a full year. */
+  proratedContributionMonths?: number;
   /** Whether the individual has a cohabiting spouse/common-law partner (qualified relation per s.21.1(1)(c)). */
   hasQualifiedRelation?: boolean;
   /** Whether the individual claims an amount under paragraph 9(1)(b) for an eligible dependant. */

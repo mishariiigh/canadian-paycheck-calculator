@@ -16,7 +16,10 @@ describe("integration: full take-home calculation", () => {
     });
 
     expect(r.payroll.pensionName).toBe("CPP");
-    expect(r.payroll.pensionBase).toBeCloseTo(4230.45, 2);
+    // Base 4.95% of (74,600 - 3,500) = 3,519.45; first additional 1% = 711;
+    // second additional 4% of (80,000 - 74,600) = 216.
+    expect(r.payroll.pensionBase).toBeCloseTo(3519.45, 2);
+    expect(r.payroll.pensionFirstAdditional).toBeCloseTo(711, 2);
     expect(r.payroll.pensionSecondAdditional).toBeCloseTo(216, 2);
     expect(r.payroll.ei).toBeCloseTo(1123.07, 2);
     expect(r.provincial.healthPremium).toBe(750);
@@ -60,7 +63,8 @@ describe("integration: full take-home calculation", () => {
       rrspDeduction: 10000,
     });
 
-    expect(withRrsp.taxableIncome).toBe(70000);
+    // Taxable income = 80,000 - 10,000 RRSP - (711 + 216) enhanced CPP/QPP
+    expect(withRrsp.taxableIncome).toBeCloseTo(69073, 2);
     expect(withRrsp.payroll.pensionTotal).toBe(
       baseline.payroll.pensionTotal
     );
@@ -89,7 +93,8 @@ describe("integration: full take-home calculation", () => {
       rrspDeduction: 10000,
     });
 
-    expect(withRrsp.taxableIncome).toBe(70000);
+    // Taxable income = 80,000 - 10,000 RRSP - (711 + 216) enhanced CPP/QPP
+    expect(withRrsp.taxableIncome).toBeCloseTo(69073, 2);
     expect(withRrsp.payroll.pensionTotal).toBe(
       baseline.payroll.pensionTotal
     );

@@ -134,7 +134,8 @@ export default function MethodologyPage() {
           <strong>CPP/QPP.</strong> Employee contributions are calculated at 5.95% of
           pensionable earnings between the $3,500 basic exemption and the $74,600 year&apos;s
           maximum pensionable earnings (YMPE), to an annual maximum of $4,230.45. Quebec
-          residents pay QPP at the equivalent Quebec rates.
+          residents pay QPP at 6.3% (5.3% base + 1.0% first additional) up to the same MPE,
+          to a 2026 maximum of $4,479.30 (Retraite Québec).
         </li>
         <li>
           <strong>CPP2/QPP2.</strong> A second contribution tier applies to earnings above
@@ -145,7 +146,28 @@ export default function MethodologyPage() {
           <strong>EI/QPIP.</strong> Employment Insurance premiums are calculated at the
           confirmed 2026 rate up to the maximum insurable earnings. Quebec residents pay
           the lower Quebec EI rate and, in addition, Quebec Parental Insurance Plan (QPIP)
-          premiums.
+          premiums. In Quebec the reduced EI premium and the QPIP premium are reported
+          separately.
+        </li>
+        <li>
+          <strong>Partial-year employment.</strong> Annual CPP/QPP contribution maximums
+          and EI/QPIP maximums apply in full within each employment regardless of when the
+          employment begins or ends. A mid-year job change can cause employee
+          over-contribution of CPP/QPP (both employers deduct up to the annual maximum);
+          the overpayment is recovered through the tax return (Schedule 8) and is not
+          modelled here. Prorated maximums are applied only for qualifying legal events —
+          turning 18 or 70 (CPP) / 72 (QPP) during the year, receiving a disability
+          pension, or death — selected explicitly where supported.
+        </li>
+        <li>
+          <strong>Income-tax treatment of contributions.</strong> Only CPP/QPP base
+          contributions receive the non-refundable federal tax credit (line 31200),
+          together with EI premiums and, in Quebec, QPIP premiums (line 31205). The
+          enhanced contributions — the first additional (1%) and second additional
+          (CPP2/QPP2, 4%) — are instead <em>deducted from income</em> on federal line
+          22215 and, for Quebec employees, at Quebec line 248 (Schedule U). Quebec
+          employees receive no provincial Quebec credit for QPP, EI or QPIP amounts:
+          their value is built into the Quebec basic personal amount.
         </li>
         <li>
           <strong>Net pay.</strong> Gross income minus federal tax, provincial/territorial
@@ -167,6 +189,22 @@ export default function MethodologyPage() {
           simplified estimate: we do not verify contribution room or eligibility. Union
           dues, childcare expenses, tuition, medical credits, and other personal tax
           credits are not modelled.
+        </li>
+        <li>
+          Net income for the enhanced basic personal amount phase-out is approximated as
+          employment income minus RRSP and enhanced CPP/QPP deductions. Other income
+          sources (investments, self-employment, pensions) and other deductions that would
+          appear on CRA line 23600 are not collected, so the phase-out is exact only for a
+          T1 return consisting of employment income and the deductions this calculator
+          models.
+        </li>
+        <li>
+          The federal line 22215 enhanced CPP/QPP deduction is capped by the CRA at $1,127
+          for 2026 (for contributions on employment income); the calculator applies the
+          uncapped formula amount, which only differs for very high combined contribution
+          scenarios. Quebec line 248 also requires self-employment enhanced contributions
+          (line 248 code 02) which are not modelled — self-employment income is out of
+          scope.
         </li>
         <li>
           Annual figures are an estimated year-end tax liability, not actual CRA T4127

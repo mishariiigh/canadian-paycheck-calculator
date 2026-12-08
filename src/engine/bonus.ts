@@ -47,7 +47,9 @@ export function calculateBonusTax(options: {
 
   const baseEi = calculateEi({ province: options.province, annualInsurableEarnings: baseSalary });
   const bonusEiCalc = calculateEi({ province: options.province, annualInsurableEarnings: baseSalary + bonus });
-  const bonusEi = Math.max(0, bonusEiCalc.premium - baseEi.premium);
+  // Use the combined total so Quebec bonuses include both the reduced EI
+  // premium and the QPIP premium.
+  const bonusEi = Math.max(0, bonusEiCalc.total - baseEi.total);
 
   const bonusProvincialPayrollTax =
     calculateProvincialPayrollTax({ province: options.province, grossEmploymentIncome: baseSalary + bonus }) -

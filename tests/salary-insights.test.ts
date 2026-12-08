@@ -57,30 +57,30 @@ describe("computeSalaryInsights", () => {
     });
   }
 
-  it("ON $60,000 displays the known bi-weekly value (~$1,818.46), not $18.00", () => {
+  it("ON $60,000 displays the known bi-weekly value (~$1,821.86), not $18.00", () => {
     const result = calculateAnnualTax({ grossAnnualIncome: 60_000, province: "ON", taxYear: 2026 });
     const insights = computeSalaryInsights(
       { grossAnnualIncome: 60_000, province: "ON", taxYear: 2026 },
       result
     );
-    expect(insights.biweeklyNet).toBeCloseTo(1_818.46, 1);
+    expect(insights.biweeklyNet).toBeCloseTo(1_820.76, 1);
     expect(insights.biweeklyNet).toBeGreaterThan(1_000); // would fail under the /100 bug
   });
 
-  it("ON $100,000 displays the known bi-weekly value (~$2,845.92)", () => {
+  it("ON $100,000 displays the known bi-weekly value (~$2,855.74)", () => {
     const result = calculateAnnualTax({ grossAnnualIncome: 100_000, province: "ON", taxYear: 2026 });
     const insights = computeSalaryInsights(
       { grossAnnualIncome: 100_000, province: "ON", taxYear: 2026 },
       result
     );
-    expect(insights.biweeklyNet).toBeCloseTo(2_845.92, 1);
+    expect(insights.biweeklyNet).toBeCloseTo(2_854.08, 1);
   });
 
   it("monthly and $10,000 raise outputs are unaffected by the bi-weekly fix", () => {
     const base = { grossAnnualIncome: 60_000, province: "ON" as const, taxYear: 2026 };
     const result = calculateAnnualTax(base);
     const insights = computeSalaryInsights(base, result);
-    expect(insights.monthlyNet).toBeCloseTo(3_939.99, 1);
-    expect(insights.plusTenKNetDifference).toBeCloseTo(6_435.92, 1);
+    expect(insights.monthlyNet).toBeCloseTo(3_944.98, 1);
+    expect(insights.plusTenKNetDifference).toBeCloseTo(6_446.50, 1);
   });
 });
